@@ -85,6 +85,7 @@ bool productionActive = false;
 bool wifiConnected = false;
 bool wifiScanFailed = false;
 bool otaStarted = false;
+bool otaInitializationChecked = false;
 bool connectAttemptFinished = false;
 bool connectAttemptSucceeded = false;
 unsigned long connectStartedAt = 0;
@@ -429,6 +430,7 @@ void saveWifiCredentials() {
 }
 
 void configureOTA() {
+    otaInitializationChecked = true;
 #if TERMINAL_HAS_OTA_SECRET
     ArduinoOTA.setHostname("terminal-oee");
     ArduinoOTA.setPassword(OTA_PASSWORD);
@@ -495,7 +497,7 @@ void loadSavedWifi() {
 }
 
 void pollWifiAtBoot() {
-    if (WiFi.status() == WL_CONNECTED && !otaStarted) {
+    if (WiFi.status() == WL_CONNECTED && !otaInitializationChecked) {
         wifiConnected = true;
         configureOTA();
     }
