@@ -17,3 +17,6 @@ __pycache__/
 .env
 .env.*
 !.env.example
+
+# Credenciais locais (Wi-Fi/OTA)
+include/secrets.h
