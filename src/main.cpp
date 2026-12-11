@@ -374,7 +374,7 @@ void startWifiScan() {
     drawScreen();
 
     WiFi.mode(WIFI_STA);
-    WiFi.disconnect(false, false);
+    // Nao desconectar uma rede ja ativa apenas para procurar SSIDs.
     delay(150);
 
     int found = WiFi.scanNetworks(false, true);
